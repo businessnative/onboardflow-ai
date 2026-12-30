@@ -1,0 +1,17 @@
+{
+  "//": "A szabálymotor + az AI-réteg egységtesztjéhez. A lib/domain és a lib/ai réteg szándékosan tiszta (nincs bennük Next-import, az @anthropic-ai/sdk importja dinamikus), ezért önmagában fordítható és Node alatt futtatható. A tesztek így nem igényelnek új függőséget, és a promptinjekció elleni szűrő (sanitizeQuestion/sanitizeRoleTitle) API-kulcs és -kredit NÉLKÜL is bizonyítható.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["esnext"],
+    "strict": true,
+    "noEmit": false,
+    "outDir": ".test-build",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["lib/domain/**/*.ts", "lib/ai/**/*.ts", "tests/**/*.ts"],
+  "exclude": ["node_modules"]
+}
